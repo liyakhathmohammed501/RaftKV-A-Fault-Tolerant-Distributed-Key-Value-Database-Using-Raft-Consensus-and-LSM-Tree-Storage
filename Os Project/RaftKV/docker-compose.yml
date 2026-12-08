@@ -1,0 +1,32 @@
+services:
+  node1:
+    build: .
+    command: ["-id=node1", "-port=8001", "-raft-port=9001", "-config=/app/config/nodes.docker.json", "-data-dir=/data"]
+    ports:
+      - "8001:8001"
+    volumes:
+      - node1-data:/data
+    restart: unless-stopped
+
+  node2:
+    build: .
+    command: ["-id=node2", "-port=8002", "-raft-port=9002", "-config=/app/config/nodes.docker.json", "-data-dir=/data"]
+    ports:
+      - "8002:8002"
+    volumes:
+      - node2-data:/data
+    restart: unless-stopped
+
+  node3:
+    build: .
+    command: ["-id=node3", "-port=8003", "-raft-port=9003", "-config=/app/config/nodes.docker.json", "-data-dir=/data"]
+    ports:
+      - "8003:8003"
+    volumes:
+      - node3-data:/data
+    restart: unless-stopped
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
